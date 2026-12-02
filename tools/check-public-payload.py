@@ -14,8 +14,8 @@ PROFILE_PATH = rb"(?i)[a-z]:[\\/]+(?:users|documents and settings)[\\/]+[^\\/\x0
 PROFILE_PATH_UTF16 = re.compile(
     rb"(?i)[a-z]\x00:\x00(?:[\\/]\x00)+(?:u\x00s\x00e\x00r\x00s\x00)(?:[\\/]\x00)+(?:[^\x00\\/\r\n]\x00){1,80}[\\/]\x00"
 )
-CREDENTIAL = rb"gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{40,}|-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----"
-KNOWN_PRIVATE_PROVIDERS = rb"(?i)musicfree|fanqienovel|z-library|sabr|alipan|quark"
+CREDENTIAL = rb"gh[pousr]_[a-zA-Z0-9]{30,}|github_pat_[a-zA-Z0-9_]{40,}|-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----\r?\n[A-Za-z0-9+/]{16,}"
+KNOWN_PRIVATE_PROVIDERS = rb"(?i)musicfree|fanqienovel|z-library|\bsabr\b|alipan|quark"
 RULES = {
     "embedded_user_path": re.compile(PROFILE_PATH),
     "embedded_user_path_utf16": PROFILE_PATH_UTF16,
