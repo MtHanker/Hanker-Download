@@ -1,27 +1,20 @@
 # 安装、连接与问题排查
 
-## 安装或运行
+## Windows 安装
 
-1. 在 [Releases](https://github.com/MtHanker/Hanker-Download/releases) 中打开对应版本，核对支持的 Windows 架构和浏览器版本。
-2. 安装版运行 EXE，按向导选择目录。绿色版先解压整个 ZIP，再按包内说明运行主程序。
-3. 配套扩展 ZIP 解压后，在 Chrome 的 chrome://extensions 或 Edge 的 edge://extensions 开启开发者模式，用「加载已解压的扩展程序」选择含 manifest.json 的目录。
-4. 打开下载器查看浏览器连接状态。已经载入旧扩展时，按发行说明更新对应目录，在扩展页重新加载，再刷新下载所在网页。
+在 [0.1.0 发行页](https://github.com/MtHanker/Hanker-Download/releases/tag/v0.1.0) 下载 EXE 或绿色版 ZIP。运行 EXE 完成安装，或完整解压 ZIP，再运行 HankerDownload.exe。绿色版默认保存到解压目录下的 Downloads，可从客户端更改保存位置。
 
-## 校验下载
+## Chrome 和 Edge
 
-在 PowerShell 计算安装包或 ZIP 的 SHA-256，并与对应发行页给出的值比对。
+在客户端点击「连接浏览器」。打开 chrome://extensions 或 edge://extensions，开启开发者模式，用「加载已解压的扩展程序」选择含 manifest.json 的目录。右键下载链接发送到 Hanker，再在客户端确认添加。移动绿色版后可再次点击「连接浏览器」更新路径。
 
-```powershell
-Get-FileHash -LiteralPath '.\下载的文件.zip' -Algorithm SHA256
-```
-
-## 常见问题
+## 问题排查
 
 | 现象 | 排查 |
 | --- | --- |
-| 扩展显示未连接 | 查看下载器是否运行，并核对客户端与扩展的配套版本 |
-| 文件一直等待 | 检查队列中是否达到同时下载数量，以及该任务是否已暂停 |
-| 速度低或没有分段图 | 查看任务详情。服务端限速、文件大小和服务器分段支持都会影响传输方式 |
-| 已打开网页没有进度窗 | 重新加载扩展后刷新网页，再从配套入口发起下载 |
+| 浏览器无法打开客户端 | 重新在当前程序目录的 Hanker 内点「连接浏览器」，再试右键发送 |
+| 下载在等待 | 首版最多三项并行，其余任务会排队 |
+| 只显示已下载大小 | 服务器可能没有返回文件总大小 |
+| 下载失败 | 检查网络和链接是否过期，并确认是浏览器可访问的普通 HTTP/HTTPS 文件链接 |
 
-反馈时提供对应版本和可复现步骤，使用演示文件名或经脱敏的截图。
+可用 PowerShell 的 Get-FileHash 核对 SHA-256，校验值随发行包提供。
