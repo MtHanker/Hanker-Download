@@ -1,0 +1,25 @@
+name: 下载或连接故障
+description: 报告可复现的下载、浏览器接管或客户端问题
+title: "[问题] "
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: 版本与环境
+      description: 客户端、扩展、Windows 和浏览器版本
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+      description: 请用公开演示链接复现，或描述链接类型。附上可复现的最短步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 实际结果与预期
+      description: 可附上脱敏截图或错误文字。发布前请移除账号、令牌、带签名的 URL 和本机路径。
+    validations:
+      required: true

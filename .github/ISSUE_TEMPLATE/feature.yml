@@ -1,0 +1,18 @@
+name: 功能或界面建议
+description: 提议改善公开版下载流程
+title: "[建议] "
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: 使用场景
+      description: 你正在用公开版完成什么任务？目前哪一步不顺手？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望如何改善
+      description: 描述期望的操作与结果，或附上脱敏示例。
+    validations:
+      required: true

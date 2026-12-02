@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 使用交流与定制咨询
+    url: https://github.com/MtHanker/Hanker-Download/discussions
+    about: 分享使用经验、讨论改进方向，或提交定制需求概述。
